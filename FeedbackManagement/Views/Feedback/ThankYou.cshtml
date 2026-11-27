@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Thank You";
+}
+
+<div class="text-center">
+    <h2 class="text-success">Thank You!</h2>
+    @if (TempData["Success"] != null)
+    {
+        <p class="alert alert-success">@TempData["Success"]</p>
+    }
+    <p>Your feedback has been recorded successfully.</p>
+    <a asp-action="Index" class="btn btn-primary">View All Feedback</a>
+    <a asp-action="Create" class="btn btn-secondary">Give Another Feedback</a>
+</div>

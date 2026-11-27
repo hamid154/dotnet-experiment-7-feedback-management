@@ -1,0 +1,15 @@
+@model FeedbackManagement.Models.Feedback
+@{
+    ViewData["Title"] = "Give Feedback";
+}
+
+<h2>Give Feedback</h2>
+<p>Please share your feedback about the course. All fields are required.</p>
+
+@* The form is a Partial View (_FeedbackForm) reused on this page *@
+<partial name="_FeedbackForm" model="Model" />
+
+@section Scripts {
+    @* Client-side validation scripts from the shared Layout *@
+    <partial name="_ValidationScriptsPartial" />
+}

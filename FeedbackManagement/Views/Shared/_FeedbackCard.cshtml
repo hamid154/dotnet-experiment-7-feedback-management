@@ -1,0 +1,18 @@
+@model FeedbackManagement.Models.Feedback
+
+@* Partial View - one feedback card. Used by Index.cshtml in a loop. *@
+<div class="col-md-6 mb-3">
+    <div class="card h-100">
+        <div class="card-body">
+            <h5 class="card-title">@Model.Name</h5>
+            <h6 class="card-subtitle mb-2 text-muted">@Model.Email</h6>
+            <p class="card-text">
+                <strong>Rating:</strong> @Model.Rating / 5<br />
+                @Model.Comments
+            </p>
+        </div>
+        <div class="card-footer text-muted">
+            Submitted on @Model.SubmittedOn.ToString("dd MMM yyyy, hh:mm tt")
+        </div>
+    </div>
+</div>

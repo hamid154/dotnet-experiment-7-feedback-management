@@ -1,0 +1,31 @@
+@model IEnumerable<FeedbackManagement.Models.Feedback>
+@{
+    ViewData["Title"] = "All Feedback";
+}
+
+<h2>All Feedback</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Give Feedback</a>
+</p>
+
+@if (!Model.Any())
+{
+    <p>No feedback submitted yet.</p>
+}
+else
+{
+    <p>Total feedback received: <strong>@Model.Count()</strong></p>
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            @* Partial View renders one feedback card per record *@
+            <partial name="_FeedbackCard" model="item" />
+        }
+    </div>
+}
